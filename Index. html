@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yellow Hills Restaurant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(to right,#fff8e1,#fff3e0);
+color:#333;
+}
+
+header{
+height:100vh;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1555992336-03a23c7b20ee');
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+header h1{
+font-size:50px;
+}
+
+header p{
+margin:20px 0;
+font-size:20px;
+}
+
+.btn{
+background:#ff9800;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#e68900;
+transform:scale(1.05);
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:#ff9800;
+padding:15px;
+text-align:center;
+z-index:1000;
+}
+
+nav a{
+color:white;
+margin:0 20px;
+text-decoration:none;
+font-weight:600;
+}
+
+section{
+padding:100px 10%;
+text-align:center;
+}
+
+.section-title{
+font-size:35px;
+margin-bottom:30px;
+color:#ff9800;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+max-width:500px;
+margin:auto;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#booking">Booking</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<header id="home">
+<h1>Yellow Hills Uttarakhandi & Multi Cuisine</h1>
+<p>Authentic Pahadi Flavours | Garden Dining | Banquet Hall</p>
+<a href="#booking"><button class="btn">Reserve Table</button></a>
+</header>
+
+<section id="booking">
+<h2 class="section-title">Book Your Table</h2>
+
+<div class="card">
+
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+
+<select id="guests">
+<option value="">Select Guests</option>
+<option>2 Persons</option>
+<option>4 Persons</option>
+<option>6 Persons</option>
+<option>10+ Persons</option>
+</select>
+
+<button class="btn" onclick="payNow()">Pay ₹500 Advance & Confirm</button>
+
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact Us</h2>
+<p>📍 Dehradun, Uttarakhand</p>
+<p>📞 +91 XXXXX XXXXX</p>
+<p>📧 yellowhills@email.com</p>
+</section>
+
+<footer>
+<p>© 2026 Yellow Hills Restaurant | All Rights Reserved</p>
+</footer>
+
+<script>
+function payNow(){
+
+var name=document.getElementById("name").value;
+var email=document.getElementById("email").value;
+var date=document.getElementById("date").value;
+var time=document.getElementById("time").value;
+var guests=document.getElementById("guests").value;
+
+if(name=="" || email=="" || date=="" || time=="" || guests==""){
+alert("Please fill all details");
+return;
+}
+
+var options = {
+"key": "YOUR_RAZORPAY_KEY_HERE", // 🔴 Replace with your Razorpay Key
+"amount": 50000,
+"currency": "INR",
+"name": "Yellow Hills Restaurant",
+"description": "Table Booking Advance",
+"handler": function (response){
+alert("🎉 Booking Confirmed! Payment ID: " + response.razorpay_payment_id);
+},
+"prefill": {
+"name": name,
+"email": email
+},
+"theme": {
+"color": "#ff9800"
+}
+};
+
+var rzp1 = new Razorpay(options);
+rzp1.open();
+}
+</script>
+
+</body>
+</html>
